@@ -8,13 +8,15 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#6a4ea0">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="js/i18n/kk.js" defer></script>
-  <script src="js/i18n/ru.js" defer></script>
-  <script src="js/i18n/en.js" defer></script>
-  <script src="js/i18n.js" defer></script>
-  <script src="js/layout.js" defer></script>
-  <script src="js/effects.js" defer></script>
+  <!-- theme.js runs before first paint (no defer) so dark mode never flashes white -->
+  <script src="js/theme.js?v=3"></script>
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <script src="js/i18n/kk.js?v=3" defer></script>
+  <script src="js/i18n/ru.js?v=3" defer></script>
+  <script src="js/i18n/en.js?v=3" defer></script>
+  <script src="js/i18n.js?v=3" defer></script>
+  <script src="js/layout.js?v=3" defer></script>
+  <script src="js/effects.js?v=3" defer></script>
 </head>
 <body data-page="activities">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -48,8 +50,20 @@
             <article>
               <h2 class="card-title" data-i18n="act.mentor.title">Mentor at the “140” preparation courses</h2>
               <p data-i18n="act.mentor.role">Mentoring students who prepare at the “140” courses.</p>
-              <p class="highlight"><strong data-i18n="act.achievement.label">Achievement</strong>:
-                <span data-i18n="act.achievement.text">All of my students received state grants.</span></p>
+              <!-- Animated stat: ring + counter 0 -> 100 % when scrolled into view (js/effects.js). -->
+              <div class="stat" data-value="100">
+                <div class="stat-ring" aria-hidden="true">
+                  <svg viewBox="0 0 120 120" focusable="false">
+                    <circle class="stat-ring-track" cx="60" cy="60" r="52"/>
+                    <circle class="stat-ring-value" cx="60" cy="60" r="52"/>
+                  </svg>
+                  <span class="stat-num">100%</span>
+                </div>
+                <p class="stat-text">
+                  <span class="badge badge-accent" data-i18n="act.achievement.label">Achievement</span>
+                  <span class="stat-caption"><span class="visually-hidden">100% </span><span data-i18n="act.stat.text">of my students received state grants</span></span>
+                </p>
+              </div>
             </article>
           </li>
           <li class="card card-wide fade-in" style="--i:2">

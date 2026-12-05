@@ -30,18 +30,25 @@ server-side code (PHP etc.), analytics, cookies, third-party embeds or CDNs.
 css/styles.css       single stylesheet, mobile-first, tokens in :root
 js/i18n/{kk,ru,en}.js  dictionaries: window.I18N.<lang> = { key: "text" }
 js/i18n.js           window.SiteI18n { t, set, apply, init, current }
-js/layout.js         builds #site-header and #site-footer, then SiteI18n.init()
+js/theme.js          light/dark mode; loaded in <head> WITHOUT defer (no flash)
+js/layout.js         builds #site-header (nav, KZ/RU/EN, theme toggle, ornament band)
+                     and #site-footer, then SiteI18n.init()
 js/form.js           contact form (only loaded on contact.html)
-js/effects.js        fade-in on scroll (does nothing under prefers-reduced-motion)
+js/effects.js        scroll reveal, typing greeting, route dot, stat counter,
+                     flip cards, sun easter egg (all respect reduced motion)
 fonts/               self-hosted Montserrat variable subset, weights 400–700
                      (Latin + Cyrillic + Cyrillic Supplement, incl. Kazakh letters)
-img/                 SVG images
+img/                 favicon.svg, photo.jpg (home), book.jpg + dish.jpg (hobby cards)
 tools/check-i18n.js  dictionary/key checker (dev only)
 .htaccess            HTTPS redirect, ErrorDocument 404, charset
 ```
 
-Script order in every `<head>` (all `defer`): `kk.js`, `ru.js`, `en.js`,
-`i18n.js`, `layout.js`, `effects.js`, then page scripts (`form.js`).
+Script order in every `<head>`: `theme.js` (no `defer`, before the stylesheet),
+then with `defer`: `kk.js`, `ru.js`, `en.js`, `i18n.js`, `layout.js`, `effects.js`,
+then page scripts (`form.js`).
+
+**Cache busting:** every CSS/JS link ends in `?v=N` (currently `?v=3`). Raise N on
+all pages whenever a CSS or JS file changes, so visitors do not get stale files.
 
 ## Commands
 
@@ -73,10 +80,21 @@ There is no build, lint or install step.
   borders/focus ≥ 3:1. No new colours without checking contrast.
 * **Motion:** light only — `.fade-in` (load + scroll reveal, `style="--i:N"` for
   stagger), hover lifts on buttons/cards/chips, slow floating pastel shapes, and the
-  CSS animations inside the inline SVG illustrations (Baiterek scene on the home
+  CSS animations inside the inline SVG illustrations, the typing greeting,
+  route dot, stat ring, flip cards and confetti, and the (Baiterek scene on the home
   page, KBTU building and study-progress slider on the education page). Use CSS
   animations, not SMIL `<animate>`, so the `prefers-reduced-motion: reduce` block
   at the end of `styles.css` can switch everything off.
+* **Dark mode:** `html[data-theme="dark"]` overrides the colour tokens in
+  `styles.css`. Saved in `localStorage.theme` only after the visitor clicks the
+  toggle; otherwise it follows `prefers-color-scheme`. Every colour change must
+  keep text ≥ 4.5:1 in BOTH themes (the token comments list the checked ratios).
+* **Ornament (oyu-ornek):** header/footer bands are inline SVG built in
+  `layout.js`; card corners use the same motif as a CSS SVG mask (`.card::before`)
+  with opacity 0.5 light / 0.18 dark so text that overlaps it stays ≥ 4.5:1.
+* **Keyboard:** every interactive effect must work without a mouse — flip cards
+  are `<button aria-pressed>`, the sun is `<g role="button" tabindex="0">` with
+  Enter/Space, the theme toggle is a `<button aria-pressed>`.
 * **Illustrations:** inline SVG only, coloured through classes in `styles.css`
   using the palette tokens; each has `role="img"` and a translated
   `data-i18n-aria-label`.
@@ -104,6 +122,10 @@ There is no build, lint or install step.
    `aria-invalid` is set, focus moves to the first invalid field; messages
    re-translate on language switch; a valid submit opens `mailto:` with encoded
    subject and body; input is never rendered as HTML.
+8a. Theme toggle (sun/moon) switches light/dark, is saved in `localStorage.theme`,
+   and works with Enter/Space; text contrast ≥ 4.5:1 in both themes.
+8b. Flip cards flip on hover, keyboard focus and click/Enter/Space; the sun
+   button shines (+ confetti unless reduced motion) on click/Enter/Space.
 8. Kazakh letters (ә ғ қ ң ө ұ ү һ і) render in the self-hosted Montserrat font
    (no Google Fonts or other external requests).
 9. No cookies, analytics, external requests, phone, address, ID numbers or grades.

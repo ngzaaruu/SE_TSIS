@@ -1,6 +1,6 @@
 /*
  * layout.js — renders the shared header (name, navigation, KZ/RU/EN switcher,
- * mobile menu button) and footer, then starts i18n.
+ * dark mode toggle, mobile menu button, ornament band) and footer, then starts i18n.
  *
  * Each page provides:
  *   <body data-page="home" [data-root="/"]>
@@ -56,6 +56,53 @@
     return node;
   }
 
+  /* SVG helper (inline SVG needs the SVG namespace). */
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs, children) {
+    var node = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    (children || []).forEach(function (c) { node.appendChild(c); });
+    return node;
+  }
+
+  /* Kazakh ornament (oyu-ornek): a repeating band of "qoshqar muiiz" (ram's horn)
+     motifs as inline SVG. Decorative only, so hidden from assistive technology.
+     Colour comes from CSS (.oyu-stroke), so it follows light / dark mode. */
+  function ornamentBand(id, extraClass) {
+    var motif = [
+      "M24 22 V14",
+      "M24 14 C24 8 18 5 14 7 C10 9 11 14 15 14 C17.5 14 18 11 16 10",
+      "M24 14 C24 8 30 5 34 7 C38 9 37 14 33 14 C30.5 14 30 11 32 10",
+      "M0 10 L4 14 L0 18",
+      "M48 10 L44 14 L48 18"
+    ].map(function (d) { return svgEl("path", { d: d }); });
+    var pattern = svgEl("pattern", { id: id, width: "48", height: "24", patternUnits: "userSpaceOnUse" }, [
+      svgEl("g", { "class": "oyu-stroke" }, motif)
+    ]);
+    return svgEl("svg", { "class": "oyu-band " + (extraClass || ""), "aria-hidden": "true", focusable: "false" }, [
+      svgEl("defs", null, [pattern]),
+      svgEl("rect", { width: "100%", height: "24", fill: "url(#" + id + ")" })
+    ]);
+  }
+
+  /* Sun / moon icons for the theme toggle. */
+  function themeIcons() {
+    var rays = [];
+    for (var a = 0; a < 360; a += 45) {
+      var r = a * Math.PI / 180;
+      rays.push(svgEl("line", {
+        x1: (12 + Math.cos(r) * 7.5).toFixed(2), y1: (12 + Math.sin(r) * 7.5).toFixed(2),
+        x2: (12 + Math.cos(r) * 10).toFixed(2), y2: (12 + Math.sin(r) * 10).toFixed(2)
+      }));
+    }
+    var sun = svgEl("svg", { "class": "icon icon-sun", viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" },
+      [svgEl("circle", { cx: "12", cy: "12", r: "4.5" })].concat(rays));
+    var moon = svgEl("svg", { "class": "icon icon-moon", viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false" }, [
+      svgEl("path", { d: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" })
+    ]);
+    return [sun, moon];
+  }
+
   function buildHeader() {
     var header = document.getElementById("site-header");
     if (!header) return;
@@ -81,7 +128,13 @@
       el("span", { className: "menu-text", "data-i18n": "menu.text" }, "Menu")
     ]);
 
-    var tools = el("div", { className: "header-tools" }, [langGroup, toggle]);
+    /* Dark mode toggle (sun / moon). The name is in a visually hidden span, so it is translated. */
+    var themeBtn = el("button", { type: "button", className: "theme-toggle", "data-theme-toggle": "",
+      "aria-pressed": window.SiteTheme && window.SiteTheme.current() === "dark" ? "true" : "false" },
+      themeIcons().concat([el("span", { className: "visually-hidden", "data-i18n": "theme.label" }, "Dark mode")]));
+    themeBtn.addEventListener("click", function () { if (window.SiteTheme) window.SiteTheme.toggle(); });
+
+    var tools = el("div", { className: "header-tools" }, [langGroup, themeBtn, toggle]);
 
     var list = el("ul", { className: "nav-list" });
     NAV.forEach(function (item) {
@@ -95,6 +148,7 @@
     inner.appendChild(tools);
     inner.appendChild(nav);
     header.appendChild(inner);
+    header.appendChild(ornamentBand("oyu-header", "oyu-band-header"));
 
     /* Mobile menu behaviour */
     function setOpen(open) {
@@ -142,6 +196,7 @@
         links
       ])
     ]);
+    footer.appendChild(ornamentBand("oyu-footer", "oyu-band-footer"));
     footer.appendChild(inner);
   }
 
