@@ -9,15 +9,15 @@
   <meta name="theme-color" content="#6a4ea0">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <!-- theme.js runs before first paint (no defer) so dark mode never flashes white -->
-  <script src="js/theme.js?v=4"></script>
-  <link rel="stylesheet" href="css/styles.css?v=4">
-  <script src="js/i18n/kk.js?v=4" defer></script>
-  <script src="js/i18n/ru.js?v=4" defer></script>
-  <script src="js/i18n/en.js?v=4" defer></script>
-  <script src="js/i18n.js?v=4" defer></script>
-  <script src="js/layout.js?v=4" defer></script>
-  <script src="js/effects.js?v=4" defer></script>
-  <script src="js/form.js?v=4" defer></script>
+  <script src="js/theme.js?v=5"></script>
+  <link rel="stylesheet" href="css/styles.css?v=5">
+  <script src="js/i18n/kk.js?v=5" defer></script>
+  <script src="js/i18n/ru.js?v=5" defer></script>
+  <script src="js/i18n/en.js?v=5" defer></script>
+  <script src="js/i18n.js?v=5" defer></script>
+  <script src="js/layout.js?v=5" defer></script>
+  <script src="js/effects.js?v=5" defer></script>
+  <script src="js/form.js?v=5" defer></script>
 </head>
 <body data-page="contact">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -53,7 +53,7 @@
           </li>
           <li class="card">
             <span class="label" data-i18n="contact.github.label">GitHub</span>
-            <a class="break" href="https://github.com/ngzaaruu">github.com/ngzaaruu</a>
+            <a class="break" href="https://github.com/ngzaaruu" target="_blank" rel="noopener noreferrer">github.com/ngzaaruu<span class="visually-hidden" data-i18n="a11y.newtab"> (opens in a new tab)</span></a>
           </li>
         </ul>
 
@@ -91,6 +91,10 @@
             </div>
             <p id="cf-status" class="form-status" role="status" aria-live="polite"></p>
           </form>
+        </section>
+        <section id="privacy" class="card fade-in privacy-card" style="--i:3" aria-labelledby="privacy-title">
+          <h2 id="privacy-title" class="card-title" data-i18n="privacy.title">Privacy</h2>
+          <p data-i18n="privacy.text">This website does not collect or store your personal data. There are no cookies and no analytics. Only your language and theme choices are saved, in your own browser (localStorage). The contact form does not send anything to the website: it only opens your email app with the message filled in.</p>
         </section>
       </div>
     </div>
