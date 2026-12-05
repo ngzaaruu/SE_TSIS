@@ -6,7 +6,7 @@
   <title>Education — Aruzhan Nagizbekova</title>
   <meta name="description" content="Education of Aruzhan Nagizbekova: KBTU, School of Information Technology and Engineering, and School-Gymnasium No. 138.">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#0a5c66">
+  <meta name="theme-color" content="#6a4ea0">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/i18n/kk.js" defer></script>
@@ -14,6 +14,7 @@
   <script src="js/i18n/en.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/layout.js" defer></script>
+  <script src="js/effects.js" defer></script>
 </head>
 <body data-page="education">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -39,6 +40,75 @@
       <h1 data-i18n="edu.title">Education</h1>
       <p class="lead" data-i18n="edu.lead">Where I study and where I studied before.</p>
     </div>
+
+    <!-- KBTU illustration + study progress (year 3 of 4).
+         To update next year: move is-done/is-current/aria-current, the "now" label,
+         --progress (0% · 33.333% · 66.667% · 100%) and the edu.progress.* texts. -->
+    <section class="section kbtu-section" aria-labelledby="kbtu-title">
+      <div class="container">
+        <div class="card kbtu-feature fade-in" style="--i:1">
+          <div class="kbtu-art">
+            <svg class="kbtu" viewBox="0 0 480 300" focusable="false" role="img"
+                 aria-label="Stylised illustration of the KBTU main building" data-i18n-aria-label="edu.kbtu.alt">
+              <circle class="k-sun" cx="408" cy="56" r="24"/>
+              <g class="cloud cloud-1"><ellipse cx="96" cy="52" rx="34" ry="10"/><ellipse cx="84" cy="45" rx="16" ry="12"/><ellipse cx="106" cy="42" rx="18" ry="14"/></g>
+              <g class="cloud cloud-2"><ellipse cx="300" cy="36" rx="26" ry="8"/><ellipse cx="292" cy="30" rx="12" ry="9"/><ellipse cx="308" cy="28" rx="14" ry="11"/></g>
+
+              <rect class="k-ground" x="0" y="262" width="480" height="38"/>
+
+              <!-- wings -->
+              <rect class="k-body" x="40" y="122" width="400" height="140"/>
+              <rect class="k-attic" x="58" y="100" width="364" height="14"/>
+              <rect class="k-cornice" x="32" y="112" width="416" height="10" rx="2"/>
+              <g class="k-windows">
+                <rect x="56" y="138" width="14" height="24" rx="2"/><rect x="80" y="138" width="14" height="24" rx="2"/><rect x="104" y="138" width="14" height="24" rx="2"/><rect x="128" y="138" width="14" height="24" rx="2"/><rect x="152" y="138" width="14" height="24" rx="2"/>
+                <rect x="56" y="188" width="14" height="24" rx="2"/><rect x="80" y="188" width="14" height="24" rx="2"/><rect x="104" y="188" width="14" height="24" rx="2"/><rect x="128" y="188" width="14" height="24" rx="2"/><rect x="152" y="188" width="14" height="24" rx="2"/>
+                <rect x="314" y="138" width="14" height="24" rx="2"/><rect x="338" y="138" width="14" height="24" rx="2"/><rect x="362" y="138" width="14" height="24" rx="2"/><rect x="386" y="138" width="14" height="24" rx="2"/><rect x="410" y="138" width="14" height="24" rx="2"/>
+                <rect x="314" y="188" width="14" height="24" rx="2"/><rect x="338" y="188" width="14" height="24" rx="2"/><rect x="362" y="188" width="14" height="24" rx="2"/><rect x="386" y="188" width="14" height="24" rx="2"/><rect x="410" y="188" width="14" height="24" rx="2"/>
+              </g>
+
+              <!-- central portico with columns and pediment -->
+              <rect class="k-portico" x="170" y="100" width="140" height="152"/>
+              <path class="k-pediment" d="M160 102 L240 62 L320 102 Z"/>
+              <rect class="k-cornice" x="164" y="100" width="152" height="8" rx="2"/>
+              <rect class="k-door" x="228" y="204" width="24" height="48" rx="11"/>
+              <g class="k-columns">
+                <rect x="178" y="110" width="10" height="142" rx="2"/><rect x="200" y="110" width="10" height="142" rx="2"/><rect x="222" y="110" width="10" height="142" rx="2"/>
+                <rect x="248" y="110" width="10" height="142" rx="2"/><rect x="270" y="110" width="10" height="142" rx="2"/><rect x="292" y="110" width="10" height="142" rx="2"/>
+              </g>
+              <rect class="k-step" x="160" y="252" width="160" height="5" rx="1"/>
+              <rect class="k-step" x="150" y="257" width="180" height="5" rx="1"/>
+
+              <!-- trees -->
+              <g class="k-tree k-tree-1"><rect class="k-trunk" x="14" y="226" width="6" height="38" rx="2"/><circle class="k-leaves" cx="17" cy="216" r="20"/></g>
+              <g class="k-tree k-tree-2"><rect class="k-trunk" x="460" y="226" width="6" height="38" rx="2"/><circle class="k-leaves" cx="463" cy="216" r="20"/></g>
+            </svg>
+          </div>
+
+          <div class="kbtu-progress">
+            <h2 id="kbtu-title" class="card-title" data-i18n="edu.progress.title">Study progress</h2>
+            <p class="progress-status" data-i18n="edu.progress.status">Year 3 of 4</p>
+            <div class="progress" style="--progress:66.667%">
+              <div class="progress-track" aria-hidden="true">
+                <span class="progress-fill"></span>
+                <span class="progress-dot is-done" style="--at:0%"></span>
+                <span class="progress-dot is-done" style="--at:33.333%"></span>
+                <span class="progress-dot is-current" style="--at:66.667%"></span>
+                <span class="progress-dot" style="--at:100%"></span>
+                <span class="progress-thumb"></span>
+              </div>
+              <ol class="progress-steps">
+                <li class="is-done" data-i18n="edu.progress.y1">Year 1</li>
+                <li class="is-done" data-i18n="edu.progress.y2">Year 2</li>
+                <li class="is-current" aria-current="step"><span data-i18n="edu.progress.y3">Year 3</span> <span class="progress-now" data-i18n="edu.progress.now">now</span></li>
+                <li data-i18n="edu.progress.y4">Year 4</li>
+              </ol>
+            </div>
+            <p class="progress-note" data-i18n="edu.progress.note">Admitted in 2024 — now in my third year of a four-year programme.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <div class="section">
       <div class="container">

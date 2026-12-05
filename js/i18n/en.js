@@ -54,6 +54,7 @@ window.I18N.en = {
   "home.card.activities": "Mentoring and achievements",
   "home.card.projects": "My work on GitHub",
   "home.card.plans": "Where I am heading",
+  "home.scene.alt": "Illustration: the Baiterek tower in Astana and the mountains of Almaty",
 
   /* ---------- education ---------- */
   "edu.title": "Education",
@@ -67,6 +68,15 @@ window.I18N.en = {
   "edu.school.name": "School-Gymnasium No. 138",
   "edu.school.desc": "Graduated with an honours certificate (the “red certificate”).",
   "edu.more": "See completed subjects",
+  "edu.kbtu.alt": "Stylised illustration of the KBTU main building",
+  "edu.progress.title": "Study progress",
+  "edu.progress.status": "Year 3 of 4",
+  "edu.progress.y1": "Year 1",
+  "edu.progress.y2": "Year 2",
+  "edu.progress.y3": "Year 3",
+  "edu.progress.y4": "Year 4",
+  "edu.progress.now": "now",
+  "edu.progress.note": "Admitted in 2024 — now in my third year of a four-year programme.",
 
   /* ---------- subjects ---------- */
   "subj.title": "Completed subjects",

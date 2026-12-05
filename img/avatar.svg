@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 176" width="176" height="176" role="img">
   <!-- TODO: replace this monogram with a real photo if you want one (update the alt text in the dictionaries). -->
-  <circle cx="88" cy="88" r="88" fill="#0a5c66"/>
-  <circle cx="88" cy="88" r="76" fill="none" stroke="#eaf3f2" stroke-width="2" opacity="0.6"/>
-  <text x="88" y="104" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="56" font-weight="700" fill="#ffffff" letter-spacing="2">AN</text>
+  <circle cx="88" cy="88" r="88" fill="#6a4ea0"/>
+  <circle cx="88" cy="88" r="76" fill="none" stroke="#cdbff0" stroke-width="2" opacity="0.6"/>
+  <text x="88" y="104" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-size="56" font-weight="700" fill="#ffffff" letter-spacing="2">AN</text>
 </svg>

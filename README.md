@@ -30,8 +30,9 @@ frameworks, no build step, no backend, no database, no npm packages.
 │   ├── i18n/en.js       English dictionary  (window.I18N.en)
 │   ├── i18n.js          language switching
 │   ├── layout.js        shared header + footer, starts i18n
-│   └── form.js          contact form validation + mailto
-├── fonts/               Inter (Latin + Cyrillic incl. Kazakh letters), WOFF, OFL licence
+│   ├── form.js          contact form validation + mailto
+│   └── effects.js       fade-in on scroll (off with reduced motion)
+├── fonts/               Montserrat variable 400–700 (Latin + Cyrillic incl. Kazakh letters), WOFF, OFL licence
 ├── img/                 avatar monogram + favicon (SVG)
 ├── tools/check-i18n.js  dev-only consistency check (do not upload)
 ├── README.md
