@@ -63,7 +63,7 @@ window.I18N.en = {
   "edu.uni.school": "School of Information Technology and Engineering (SITE)",
   "edu.uni.major": "Major: Information Systems",
   "edu.uni.admitted": "Admitted in 2024",
-  "edu.school.period": "High school",
+  "edu.school.period": "High school · graduated in 2024",
   "edu.school.name": "School-Gymnasium No. 138",
   "edu.school.desc": "Graduated with an honours certificate (the “red certificate”).",
   "edu.more": "See completed subjects",
