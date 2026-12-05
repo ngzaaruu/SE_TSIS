@@ -90,25 +90,24 @@ window.I18N.en = {
   "act.mentor.role": "Mentoring students who prepare at the “140” courses.",
   "act.achievement.label": "Achievement",
   "act.achievement.text": "All of my students received state grants.",
-  "act.todo.title": "More activities",
-  "act.todo.text": "TODO: add other activities (clubs, volunteering, competitions) — only real ones.",
 
   /* ---------- projects ---------- */
   "proj.title": "Projects",
-  "proj.lead": "My code lives on GitHub. Descriptions of individual projects will be added here.",
+  "proj.lead": "My code lives on GitHub. Below is the project of this website; my other repositories are on my GitHub profile.",
   "proj.github.title": "GitHub profile",
   "proj.github.text": "All my repositories in one place.",
   "proj.github.link": "Open github.com/ngzaaruu",
-  "proj.todo.title": "Project title",
-  "proj.todo.text": "TODO: short description — what the project does, which technologies it uses, and a link to its repository.",
+  "proj.site.title": "SE_TSIS: this website",
+  "proj.site.text": "My trilingual personal website for the Software Engineering course (TSIS #1): static HTML, CSS and JavaScript, hosted on InfinityFree.",
+  "proj.site.link": "Open the repository",
 
   /* ---------- plans ---------- */
   "plans.title": "Plans",
   "plans.lead": "Where I want to grow professionally.",
   "plans.goal.label": "Career goal",
   "plans.goal.text": "I want to work as a data analyst.",
-  "plans.todo.title": "Next steps",
-  "plans.todo.text": "TODO: add concrete steps towards this goal (courses, tools, internships).",
+  "plans.steps.title": "Next steps",
+  "plans.steps.text": "Deepen the SQL skills I gained in the Databases course, learn Python for data analysis and data visualisation, and find a data analyst internship.",
 
   /* ---------- contact ---------- */
   "contact.title": "Contact",
