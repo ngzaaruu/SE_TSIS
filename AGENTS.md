@@ -32,14 +32,16 @@ js/i18n/{kk,ru,en}.js  dictionaries: window.I18N.<lang> = { key: "text" }
 js/i18n.js           window.SiteI18n { t, set, apply, init, current }
 js/layout.js         builds #site-header and #site-footer, then SiteI18n.init()
 js/form.js           contact form (only loaded on contact.html)
-fonts/               self-hosted Inter subset (Latin + Cyrillic + Cyrillic Supplement)
+js/effects.js        fade-in on scroll (does nothing under prefers-reduced-motion)
+fonts/               self-hosted Montserrat variable subset, weights 400–700
+                     (Latin + Cyrillic + Cyrillic Supplement, incl. Kazakh letters)
 img/                 SVG images
 tools/check-i18n.js  dictionary/key checker (dev only)
 .htaccess            HTTPS redirect, ErrorDocument 404, charset
 ```
 
 Script order in every `<head>` (all `defer`): `kk.js`, `ru.js`, `en.js`,
-`i18n.js`, `layout.js`, then page scripts (`form.js`).
+`i18n.js`, `layout.js`, `effects.js`, then page scripts (`form.js`).
 
 ## Commands
 
@@ -69,8 +71,17 @@ There is no build, lint or install step.
 * **CSS:** mobile-first; breakpoints `48em` (nav expands), `72em` (one-row header).
   Use the custom properties in `:root`; keep text contrast ≥ 4.5:1 and UI
   borders/focus ≥ 3:1. No new colours without checking contrast.
-* **Motion:** only the `.fade-in` opacity/translate animation (use `style="--i:N"`
-  for stagger). Everything must stay disabled under `prefers-reduced-motion: reduce`.
+* **Motion:** light only — `.fade-in` (load + scroll reveal, `style="--i:N"` for
+  stagger), hover lifts on buttons/cards/chips, slow floating pastel shapes, and the
+  CSS animations inside the inline SVG illustrations (Baiterek scene on the home
+  page, KBTU building and study-progress slider on the education page). Use CSS
+  animations, not SMIL `<animate>`, so the `prefers-reduced-motion: reduce` block
+  at the end of `styles.css` can switch everything off.
+* **Illustrations:** inline SVG only, coloured through classes in `styles.css`
+  using the palette tokens; each has `role="img"` and a translated
+  `data-i18n-aria-label`.
+* **Study progress:** hard-coded as year 3 of 4 in `education.html`; update the
+  classes, `--progress` and the `edu.progress.*` texts when the year changes.
 * **Links:** relative paths on normal pages; root-absolute (`/…`) only in `404.html`
   (via `data-root="/"`).
 
@@ -93,7 +104,8 @@ There is no build, lint or install step.
    `aria-invalid` is set, focus moves to the first invalid field; messages
    re-translate on language switch; a valid submit opens `mailto:` with encoded
    subject and body; input is never rendered as HTML.
-8. Kazakh letters (ә ғ қ ң ө ұ ү һ і) render in the Inter font.
+8. Kazakh letters (ә ғ қ ң ө ұ ү һ і) render in the self-hosted Montserrat font
+   (no Google Fonts or other external requests).
 9. No cookies, analytics, external requests, phone, address, ID numbers or grades.
 10. On InfinityFree: HTTP redirects to HTTPS; an unknown URL shows `404.html`.
 11. No invented content; every unknown fact is a clearly marked TODO.
