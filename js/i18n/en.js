@@ -110,6 +110,8 @@ window.I18N.en = {
   "act.mentor.role": "Mentoring students who prepare at the “140” courses.",
   "act.achievement.label": "Achievement",
   "act.stat.text": "of my students received state grants",
+  "act.medal.title": "Bronze Elbasy Medal",
+  "act.medal.text": "I was awarded the bronze Elbasy Medal.",
 
   /* ---------- projects ---------- */
   "proj.title": "Projects",
