@@ -39,7 +39,7 @@ for (const file of fs.readdirSync(root).filter((f) => f.endsWith(".html"))) {
   if (unknown.length) { problems++; console.error(`${file}: unknown keys: ${unknown.join(", ")}`); }
 }
 
-const layoutKeys = ["skip", "site.name", "nav.label", "menu.text", "lang.label", "footer.links", "footer.made", "footer.privacy",
+const layoutKeys = ["skip", "site.name", "nav.label", "menu.text", "lang.label", "theme.label", "footer.links", "footer.made", "footer.privacy",
   "nav.home", "nav.education", "nav.subjects", "nav.activities", "nav.projects", "nav.plans", "nav.contact"];
 const lost = layoutKeys.filter((k) => !(k in I.en));
 if (lost.length) { problems++; console.error(`layout keys missing: ${lost.join(", ")}`); }

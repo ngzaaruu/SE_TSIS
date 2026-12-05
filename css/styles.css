@@ -921,3 +921,362 @@ main { overflow-x: clip; }  /* decorative shapes must never cause sideways scrol
   .btn:hover, .card-link:hover, .chips li:hover { transform: none; }
   .card-link h3::after { transition: none; }
 }
+
+
+/* ==========================================================================
+   v3: dark mode, Kazakh ornament, route, typing, flip cards, stat ring,
+       hobby cards, sun easter egg. Motion is switched off at the end of the file.
+   ========================================================================== */
+
+/* ---------- Dark theme tokens (html[data-theme="dark"], set by js/theme.js) ----------
+   Contrast (checked): text >= 11.0:1, muted >= 6.7:1, accent >= 6.8:1 on every tint,
+   dark text on accent buttons 8.9:1, field borders >= 4.7:1, focus ring >= 7.0:1. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17151f;
+  --surface: #221f2e;
+  --surface-tint: #2c2740;
+  --tint-mint: #1f3330;
+  --tint-peach: #3a2a2c;
+  --tint-sky: #212b3d;
+  --tint-butter: #353020;
+  --text: #ede9f6;
+  --muted: #bcb5cf;
+  --accent: #c3b0f5;
+  --accent-strong: #ddd0ff;
+  --on-accent: #1d1830;
+  --border: #39334d;
+  --field-border: #8d86a6;
+  --focus: #f49ac1;
+  --error: #ff9b8f;
+  --error-bg: #3b2124;
+  --todo-bg: #3a2c1c;
+  --todo-text: #f6cf98;
+  --todo-border: #c98d3c;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 32px rgba(0, 0, 0, 0.45);
+  --avatar-ring: rgba(34, 31, 46, 0.85);
+  --orn-opacity: 0.18;
+}
+:root { --avatar-ring: rgba(255, 255, 255, 0.7); --orn-opacity: 0.5; }
+
+body { transition: background-color 0.3s ease, color 0.3s ease; }
+html[data-theme="dark"] .site-header { background: rgba(23, 21, 31, 0.88); }
+.lang-btn[aria-pressed="true"]:focus-visible { outline-color: var(--on-accent); }
+.badge-todo { color: var(--todo-bg); }
+
+/* ---------- Theme toggle (sun / moon) ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--field-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.theme-toggle:hover { background: var(--surface-tint); }
+.theme-toggle .icon {
+  width: 1.3rem; height: 1.3rem;
+  stroke: currentColor; stroke-width: 2; stroke-linecap: round; fill: none;
+  transition: transform 0.4s var(--ease), opacity 0.3s ease;
+}
+.theme-toggle .icon-sun circle,
+.theme-toggle .icon-moon path { fill: currentColor; stroke: none; }
+/* Light mode shows the moon ("switch to dark"); dark mode shows the sun. */
+.theme-toggle[aria-pressed="false"] .icon-sun,
+.theme-toggle[aria-pressed="true"] .icon-moon { display: none; }
+.theme-toggle:hover .icon { transform: rotate(-18deg); }
+
+/* ---------- Kazakh ornament (oyu-ornek) ---------- */
+.oyu-band { display: block; width: 100%; pointer-events: none; }
+.oyu-band-header { height: 12px; opacity: 0.85; }
+.oyu-band-footer { height: 18px; margin-top: 0.75rem; opacity: 0.9; }
+.oyu-stroke {
+  fill: none;
+  stroke: var(--deco-lavender);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.oyu-band-footer .oyu-stroke { stroke: var(--deco-peach); }
+html[data-theme="dark"] .oyu-stroke { stroke: #5e5385; }
+html[data-theme="dark"] .oyu-band-footer .oyu-stroke { stroke: #7a5a52; }
+
+/* Card corners: the same ram's-horn motif as an SVG mask, tinted per card.
+   Opacity keeps any text that runs over it at >= 4.5:1 (light 0.5, dark 0.18). */
+.card { position: relative; --orn: var(--deco-lavender); }
+.card::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  background: var(--orn);
+  opacity: var(--orn-opacity);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M52 4C40 4 28 4 22 10C17 15 21 23 28 21C33 19 32 13 27 14'/%3E%3Cpath d='M52 4C52 16 52 28 46 34C41 39 33 35 35 28C37 23 43 24 42 29'/%3E%3Cpath d='M39 13L43 17L39 21L35 17Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M52 4C40 4 28 4 22 10C17 15 21 23 28 21C33 19 32 13 27 14'/%3E%3Cpath d='M52 4C52 16 52 28 46 34C41 39 33 35 35 28C37 23 43 24 42 29'/%3E%3Cpath d='M39 13L43 17L39 21L35 17Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+.cards > .card:nth-child(5n + 2) { --orn: var(--deco-mint); }
+.cards > .card:nth-child(5n + 3) { --orn: var(--deco-peach); }
+.cards > .card:nth-child(5n + 4) { --orn: var(--deco-sky); }
+.cards > .card:nth-child(5n + 5) { --orn: var(--deco-butter); }
+.kbtu-feature::before { display: none; }
+
+/* ---------- Home: photo, typing greeting ---------- */
+.hero-avatar {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 38%;
+  background: var(--surface-tint);
+  box-shadow: 0 0 0 8px var(--avatar-ring), 0 0 0 9px var(--deco-lavender), var(--shadow);
+}
+
+.typing {
+  min-height: 1.6em;
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+.typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+/* ---------- Home: scene additions ---------- */
+.scene-wrap { position: relative; overflow: hidden; border-radius: 1.5rem; }
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 11px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* sun button (easter egg) */
+.sun-btn { cursor: pointer; outline: none; }
+.sun-btn .sun-ring { fill: none; stroke: transparent; stroke-width: 4; }
+.sun-btn:focus-visible .sun-ring { stroke: var(--focus); }
+.sun-btn:hover .sun { fill: #f7e3a6; }
+.sun-btn .sun,
+.sun-btn .sun-halo { transform-box: fill-box; transform-origin: center; }
+.sun-btn.is-shining .sun { fill: #ffe58f; animation: sun-shine 1.4s var(--ease); }
+.sun-btn.is-shining .sun-halo { opacity: 1; animation: halo-burst 1.4s ease-out; }
+@keyframes sun-shine { 0% { transform: scale(1); } 30% { transform: scale(1.22); } 100% { transform: scale(1); } }
+@keyframes halo-burst { 0% { transform: scale(1); opacity: 0.9; } 40% { transform: scale(1.55); opacity: 1; } 100% { transform: scale(1); opacity: 0.9; } }
+
+/* route Astana -> Almaty */
+.scene .route {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 13;
+  animation: route-flow 1.2s linear infinite;
+}
+.scene .route-end { fill: var(--accent); }
+.scene .route-dot { fill: #e9b85c; stroke: #ffffff; stroke-width: 3; transition: opacity 0.3s ease; }
+.scene .route-label rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.scene .route-label text { fill: var(--text); font-size: 22px; font-weight: 600; font-family: var(--font); }
+@keyframes route-flow { to { stroke-dashoffset: -13.1; } }
+
+/* stars: hidden in light mode, twinkle in dark mode */
+.scene .stars { opacity: 0; transition: opacity 0.6s ease; }
+.scene .stars circle { fill: #fffbe8; transform-box: fill-box; transform-origin: center; }
+
+/* ---------- Dark mode: night scene, glowing Baiterek ---------- */
+html[data-theme="dark"] .scene,
+html[data-theme="dark"] .kbtu { background: linear-gradient(180deg, #1b2140 0%, #2c2547 100%); }
+html[data-theme="dark"] .scene .stars { opacity: 1; }
+html[data-theme="dark"] .scene .stars circle { animation: twinkle 3.2s ease-in-out infinite; }
+html[data-theme="dark"] .scene .stars circle:nth-child(3n)     { animation-delay: -1.1s; }
+html[data-theme="dark"] .scene .stars circle:nth-child(3n + 1) { animation-delay: -2.2s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
+
+html[data-theme="dark"] .scene .sun,
+html[data-theme="dark"] .kbtu .k-sun { fill: #f4ecc8; }       /* the sun becomes a moon */
+html[data-theme="dark"] .scene .sun-halo { fill: rgba(244, 236, 200, 0.14); }
+html[data-theme="dark"] .scene .cloud,
+html[data-theme="dark"] .kbtu .cloud { opacity: 0.16; }
+html[data-theme="dark"] .scene .m-far { fill: #4b4270; }
+html[data-theme="dark"] .scene .snow { fill: #e6e1f2; }
+html[data-theme="dark"] .scene .m-near { fill: #34466b; }
+html[data-theme="dark"] .scene .hills { fill: #2c5a4d; }
+html[data-theme="dark"] .scene .birds path { opacity: 0.35; }
+html[data-theme="dark"] .scene .b-glow { fill: #f3d27f; animation-name: glow-night; }
+html[data-theme="dark"] .scene .b-sphere { filter: drop-shadow(0 0 10px rgba(243, 210, 127, 0.95)); }
+html[data-theme="dark"] .scene .b-branch { filter: drop-shadow(0 0 3px rgba(205, 191, 240, 0.95)); }
+html[data-theme="dark"] .scene .b-trunk,
+html[data-theme="dark"] .scene .b-plinth,
+html[data-theme="dark"] .scene .b-base { filter: drop-shadow(0 0 4px rgba(205, 191, 240, 0.7)); }
+html[data-theme="dark"] .scene .route-dot { stroke: #1b2140; }
+@keyframes glow-night { 0%, 100% { transform: scale(1.1); opacity: 0.55; } 50% { transform: scale(1.45); opacity: 0.9; } }
+
+html[data-theme="dark"] .kbtu .k-ground { fill: #2c5a4d; }
+html[data-theme="dark"] .kbtu .k-leaves { fill: #3f7a68; }
+html[data-theme="dark"] .kbtu .k-body,
+html[data-theme="dark"] .kbtu .k-portico { fill: #e7e1f3; }
+html[data-theme="dark"] .kbtu .k-windows rect { animation-name: window-night; }
+@keyframes window-night { 0%, 55%, 100% { fill: #f3dc95; } 70%, 85% { fill: #8fa6cf; } }
+
+/* ---------- Home: hobby cards ---------- */
+.hobby-cards { margin-top: var(--space-4); }
+.hobby-card {
+  display: grid;
+  grid-template-columns: minmax(6rem, 38%) 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+.hobby-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow);
+}
+.hobby-img-book { aspect-ratio: 3 / 5; object-fit: contain; background: #ffffff; }
+.hobby-body .badge { margin-bottom: 0.5rem; }
+.card .book-title { color: var(--text); font-weight: 700; margin-bottom: 0.25rem; }
+.card .book-author { color: var(--muted); }
+.hobby-card:hover .hobby-img { transform: scale(1.02); }
+.hobby-img { transition: transform 0.4s var(--ease); }
+
+/* ---------- Activities: stat ring + counter ---------- */
+.stat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  margin-top: var(--space-3);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--tint-mint);
+}
+.stat-ring { position: relative; width: 7.5rem; height: 7.5rem; flex: none; }
+.stat-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.stat-ring-track { fill: none; stroke: var(--border); stroke-width: 10; }
+.stat-ring-value { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; }
+.stat-num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+.card .stat-text { margin: 0; color: var(--text); }
+.stat-text .badge { display: table; margin-bottom: 0.5rem; }
+.stat-caption { display: block; font-size: 1.1rem; font-weight: 600; line-height: 1.45; }
+
+@media (max-width: 29.99em) {
+  .stat { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .stat-text .badge { margin-inline: auto; }
+}
+
+/* ---------- Subjects: flip cards ---------- */
+.flip-card { perspective: 900px; }
+.flip {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease);
+}
+.flip-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 6.5rem;
+  margin: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, var(--surface-tint), var(--tint-mint));
+}
+.flip-name { color: var(--text); font-weight: 700; padding-right: 1.5rem; }
+.flip-hint { position: absolute; right: 1rem; bottom: 0.75rem; color: var(--muted); font-size: 1.1rem; }
+.flip-group { color: var(--accent-strong); font-weight: 700; }
+.flip-done {
+  width: fit-content;
+  padding: 0.1rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.flip-done::before { content: "✓ " / ""; }
+.flip[aria-pressed="true"],
+.flip:focus-visible { transform: rotateY(180deg); }
+.flip:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+@media (hover: hover) {
+  .flip-card:hover .flip { transform: rotateY(180deg); }
+}
+
+/* ---------- Phones under 400px: header must fit with the new toggle ---------- */
+@media (max-width: 24.99em) {
+  .header-inner { column-gap: 0.35rem; }
+  .header-tools { gap: 0.3rem; }
+  .brand { font-size: 0.85rem; }
+  .lang-btn { min-width: 2.2rem; padding: 0 0.2rem; font-size: 0.8rem; }
+  .theme-toggle { min-width: 2.5rem; min-height: 2.5rem; }
+  .menu-toggle { padding: 0 0.7rem; min-height: 2.5rem; }
+  .hobby-card { grid-template-columns: minmax(5.5rem, 36%) 1fr; gap: 0.9rem; }
+}
+
+/* ---------- Reduced motion: v3 additions off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
+  .typing-caret { animation: none; display: none; }
+  .scene .route { animation: none !important; }
+  .scene .stars circle { animation: none !important; }
+  .sun-btn.is-shining .sun,
+  .sun-btn.is-shining .sun-halo { animation: none !important; }   /* colour change only */
+  .flip { transition: none; }
+  .theme-toggle .icon,
+  .hobby-img { transition: none; }
+  .theme-toggle:hover .icon,
+  .hobby-card:hover .hobby-img { transform: none; }
+}
+
+/* v3 fixes: wider hobby cards, softer night glow */
+.hobby-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+html[data-theme="dark"] .scene .b-glow { filter: blur(9px); }
+@keyframes glow-night { 0%, 100% { transform: scale(1.05); opacity: 0.4; } 50% { transform: scale(1.3); opacity: 0.7; } }
+/* Header now also holds the theme toggle: keep the desktop nav on one line. */
+@media (min-width: 72em) {
+  .header-inner { column-gap: 0.75rem; }
+  .nav-list a { padding: 0.4rem 0.45rem; font-size: 0.86rem; }
+  .header-tools { gap: 0.4rem; }
+}

@@ -29,11 +29,12 @@ frameworks, no build step, no backend, no database, no npm packages.
 │   ├── i18n/ru.js       Russian dictionary  (window.I18N.ru)
 │   ├── i18n/en.js       English dictionary  (window.I18N.en)
 │   ├── i18n.js          language switching
-│   ├── layout.js        shared header + footer, starts i18n
+│   ├── theme.js         light / dark mode (loaded early, no defer)
+│   ├── layout.js        shared header + footer, theme toggle, ornament bands, starts i18n
 │   ├── form.js          contact form validation + mailto
-│   └── effects.js       fade-in on scroll (off with reduced motion)
+│   └── effects.js       scroll reveal, typing greeting, route dot, counter, flip cards, sun easter egg
 ├── fonts/               Montserrat variable 400–700 (Latin + Cyrillic incl. Kazakh letters), WOFF, OFL licence
-├── img/                 avatar monogram + favicon (SVG)
+├── img/                 photo.jpg, book.jpg, dish.jpg, favicon.svg
 ├── tools/check-i18n.js  dev-only consistency check (do not upload)
 ├── README.md
 └── AGENTS.md
@@ -84,10 +85,16 @@ remove the `mod_headers` / `mod_expires` blocks from it first; those are optiona
   browser language is used if it is `kk`, `ru` or `en`, otherwise English.
 * Switching only re-renders the current page, so the visitor stays where they are.
 
+## Dark mode and cache busting
+
+The sun/moon button switches themes; the choice is saved in `localStorage.theme`
+(otherwise the system setting is used). All CSS/JS links carry `?v=3`; raise the
+number on every page after changing CSS or JS so browsers fetch the new files.
+
 ## Privacy
 
 No cookies, analytics, trackers or external requests (the font is self-hosted).
-The only thing stored is the language choice in the visitor's own browser.
+The only things stored are the language and theme choices, in the visitor's own browser.
 The contact form does not send anything: it opens the visitor's email app.
 No phone number, address, ID numbers or grades are published.
 
@@ -99,6 +106,8 @@ Search the project for `TODO`:
 * `activities.html` — TODO card for any other real activities.
 * `plans.html` — TODO card for concrete next steps.
 * `education.html` — graduation year of School-Gymnasium No. 138 (optional, HTML comment).
-* `img/avatar.svg` — a monogram; replace with a photo if you want one.
+* `index.html` — name of the favourite dish (optional, HTML comment in the hobby card).
+* `subjects.html` — the flip cards show the group and “Completed” on the back; add
+  short descriptions there if you want them (new `subj.*` keys in all three dictionaries).
 * Cyrillic spelling of the name: “Аружан Нагизбекова” is used in the KZ and RU
   dictionaries (`site.name` and `meta.*`). Correct it there if it is spelled differently.

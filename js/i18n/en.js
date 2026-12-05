@@ -14,9 +14,10 @@ window.I18N.en = {
   "nav.contact": "Contact",
   "menu.text": "Menu",
   "lang.label": "Choose language",
+  "theme.label": "Dark mode",
   "footer.links": "Links",
   "footer.made": "Built with HTML, CSS and JavaScript. No cookies, no analytics.",
-  "footer.privacy": "Your language choice is stored only in your browser.",
+  "footer.privacy": "Your language and theme choices are stored only in your browser.",
   "todo.badge": "TODO",
 
   /* ---------- meta ---------- */
@@ -39,8 +40,9 @@ window.I18N.en = {
 
   /* ---------- home ---------- */
   "home.hello": "Hi, I'm Aruzhan",
+  "home.typing": "Hi!",
   "home.lead": "I study Information Systems at the School of Information Technology and Engineering (SITE), KBTU. I want to become a data analyst.",
-  "home.avatar.alt": "Monogram with the initials A N",
+  "home.photo.alt": "Photo of Aruzhan Nagizbekova",
   "home.cta.projects": "View projects",
   "home.cta.contact": "Get in touch",
   "home.about.title": "About me",
@@ -48,13 +50,20 @@ window.I18N.en = {
   "home.hobbies.title": "Hobbies",
   "hobby.cooking": "Cooking",
   "hobby.reading": "Reading books",
+  "home.book.label": "Now reading",
+  "home.book.alt": "Cover of the book “Өзбекәлі және мәдени майдан” by Санжар Керімбай",
+  "home.dish.label": "My favourite dish to cook",
+  "home.dish.alt": "Photo of a table with home-cooked dishes",
   "home.explore.title": "Explore the site",
   "home.card.education": "University and school",
   "home.card.subjects": "Subjects I have completed",
   "home.card.activities": "Mentoring and achievements",
   "home.card.projects": "My work on GitHub",
   "home.card.plans": "Where I am heading",
-  "home.scene.alt": "Illustration: the Baiterek tower in Astana and the mountains of Almaty",
+  "home.scene.alt": "Illustration: the Baiterek tower in Astana, the mountains of Almaty and the route between them",
+  "home.sun.label": "Make the sun shine",
+  "home.route.astana": "Astana",
+  "home.route.almaty": "Almaty",
 
   /* ---------- education ---------- */
   "edu.title": "Education",
@@ -92,6 +101,7 @@ window.I18N.en = {
   "subj.networks": "Computer Networks",
   "subj.calculus": "Calculus",
   "subj.discrete": "Discrete Mathematics",
+  "subj.completed": "Completed",
 
   /* ---------- activities ---------- */
   "act.title": "Activities and achievements",
@@ -99,7 +109,7 @@ window.I18N.en = {
   "act.mentor.title": "Mentor at the “140” preparation courses",
   "act.mentor.role": "Mentoring students who prepare at the “140” courses.",
   "act.achievement.label": "Achievement",
-  "act.achievement.text": "All of my students received state grants.",
+  "act.stat.text": "of my students received state grants",
 
   /* ---------- projects ---------- */
   "proj.title": "Projects",
