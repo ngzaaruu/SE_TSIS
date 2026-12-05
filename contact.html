@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Aruzhan Nagizbekova</title>
+  <meta name="description" content="How to contact Aruzhan Nagizbekova: email, GitHub and a contact form.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0a5c66">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/i18n/kk.js" defer></script>
+  <script src="js/i18n/ru.js" defer></script>
+  <script src="js/i18n/en.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/form.js" defer></script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <header id="site-header" class="site-header">
+    <noscript>
+      <div class="container noscript-nav">
+        <nav aria-label="Main navigation"><ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="education.html">Education</a></li>
+          <li><a href="subjects.html">Subjects</a></li>
+          <li><a href="activities.html">Activities</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="plans.html">Plans</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul></nav>
+      </div>
+    </noscript>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container page-head fade-in">
+      <h1 data-i18n="contact.title">Contact</h1>
+      <p class="lead" data-i18n="contact.lead">The easiest way to reach me is by email.</p>
+    </div>
+
+    <div class="section">
+      <div class="container contact-grid">
+        <ul class="contact-list fade-in" style="--i:1">
+          <li class="card">
+            <span class="label" data-i18n="contact.email.label">Email</span>
+            <a class="break" href="mailto:naagizbekova@gmail.com">naagizbekova@gmail.com</a>
+          </li>
+          <li class="card">
+            <span class="label" data-i18n="contact.github.label">GitHub</span>
+            <a class="break" href="https://github.com/ngzaaruu">github.com/ngzaaruu</a>
+          </li>
+        </ul>
+
+        <section class="card fade-in" style="--i:2" aria-labelledby="form-title">
+          <h2 id="form-title" class="card-title" data-i18n="form.title">Write a message</h2>
+          <p class="form-note" data-i18n="form.note">Pressing “Send” opens your email app with the message filled in. Nothing is sent to or stored on this website.</p>
+          <noscript><p class="form-summary">JavaScript is off. Please email naagizbekova@gmail.com directly.</p></noscript>
+
+          <form id="contact-form" class="form" novalidate aria-labelledby="form-title">
+            <p id="cf-summary" class="form-summary" role="alert" hidden></p>
+
+            <div class="field">
+              <label for="cf-name"><span data-i18n="form.name">Name</span> <span class="req" data-i18n="form.required">(required)</span></label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="80"
+                     aria-describedby="cf-name-error" placeholder="Your name" data-i18n-placeholder="form.name.ph">
+              <p id="cf-name-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="cf-email"><span data-i18n="form.email">Email</span> <span class="req" data-i18n="form.required">(required)</span></label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false"
+                     required maxlength="254" aria-describedby="cf-email-error" placeholder="name@example.com" data-i18n-placeholder="form.email.ph">
+              <p id="cf-email-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="cf-message"><span data-i18n="form.message">Message</span> <span class="req" data-i18n="form.required">(required)</span></label>
+              <textarea id="cf-message" name="message" rows="6" required maxlength="1500"
+                        aria-describedby="cf-message-error" placeholder="Your message" data-i18n-placeholder="form.message.ph"></textarea>
+              <p id="cf-message-error" class="field-error" hidden></p>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary" data-i18n="form.submit">Send</button>
+            </div>
+            <p id="cf-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <noscript><div class="container footer-inner"><p>Aruzhan Nagizbekova · <a href="mailto:naagizbekova@gmail.com">naagizbekova@gmail.com</a></p></div></noscript>
+  </footer>
+</body>
+</html>

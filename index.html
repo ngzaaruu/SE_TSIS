@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aruzhan Nagizbekova — Personal website</title>
+  <meta name="description" content="Personal website of Aruzhan Nagizbekova, an Information Systems student at KBTU (SITE).">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0a5c66">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/i18n/kk.js" defer></script>
+  <script src="js/i18n/ru.js" defer></script>
+  <script src="js/i18n/en.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/layout.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <header id="site-header" class="site-header">
+    <noscript>
+      <div class="container noscript-nav">
+        <nav aria-label="Main navigation"><ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="education.html">Education</a></li>
+          <li><a href="subjects.html">Subjects</a></li>
+          <li><a href="activities.html">Activities</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="plans.html">Plans</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul></nav>
+      </div>
+    </noscript>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <!-- TODO: replace img/avatar.svg with a real photo if you want one; keep home.avatar.alt accurate. -->
+        <img class="hero-avatar fade-in" src="img/avatar.svg" width="176" height="176"
+             alt="Monogram with the initials A N" data-i18n-alt="home.avatar.alt">
+        <div class="fade-in" style="--i:1">
+          <h1 id="hero-title" data-i18n="home.hello">Hi, I'm Aruzhan</h1>
+          <p class="lead" data-i18n="home.lead">I study Information Systems at the School of Information Technology and Engineering (SITE), KBTU. I want to become a data analyst.</p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="projects.html" data-i18n="home.cta.projects">View projects</a>
+            <a class="btn btn-secondary" href="contact.html" data-i18n="home.cta.contact">Get in touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section">
+      <div class="container split">
+        <section class="fade-in" style="--i:2" aria-labelledby="about-title">
+          <h2 id="about-title" data-i18n="home.about.title">About me</h2>
+          <p data-i18n="home.about.text">I was born in Astana and moved to Almaty in 2021. In 2024 I was admitted to KBTU.</p>
+        </section>
+        <section class="fade-in" style="--i:3" aria-labelledby="hobbies-title">
+          <h2 id="hobbies-title" data-i18n="home.hobbies.title">Hobbies</h2>
+          <ul class="chips">
+            <li data-i18n="hobby.cooking">Cooking</li>
+            <li data-i18n="hobby.reading">Reading books</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="explore-title">
+      <div class="container">
+        <h2 id="explore-title" class="section-title" data-i18n="home.explore.title">Explore the site</h2>
+        <ul class="cards">
+        <li class="card card-link fade-in" style="--i:4">
+          <h3><a href="education.html" data-i18n="nav.education">Education</a></h3>
+          <p data-i18n="home.card.education">University and school</p>
+        </li>
+        <li class="card card-link fade-in" style="--i:5">
+          <h3><a href="subjects.html" data-i18n="nav.subjects">Subjects</a></h3>
+          <p data-i18n="home.card.subjects">Subjects I have completed</p>
+        </li>
+        <li class="card card-link fade-in" style="--i:6">
+          <h3><a href="activities.html" data-i18n="nav.activities">Activities</a></h3>
+          <p data-i18n="home.card.activities">Mentoring and achievements</p>
+        </li>
+        <li class="card card-link fade-in" style="--i:7">
+          <h3><a href="projects.html" data-i18n="nav.projects">Projects</a></h3>
+          <p data-i18n="home.card.projects">My work on GitHub</p>
+        </li>
+        <li class="card card-link fade-in" style="--i:8">
+          <h3><a href="plans.html" data-i18n="nav.plans">Plans</a></h3>
+          <p data-i18n="home.card.plans">Where I am heading</p>
+        </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <noscript><div class="container footer-inner"><p>Aruzhan Nagizbekova · <a href="mailto:naagizbekova@gmail.com">naagizbekova@gmail.com</a></p></div></noscript>
+  </footer>
+</body>
+</html>
