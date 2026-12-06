@@ -15,8 +15,8 @@ server-side code (PHP etc.), analytics, cookies, third-party embeds or CDNs.
 
 * **Never invent facts.** No made-up projects, achievements, numbers, dates,
   grades, employers or quotes. Only the facts already in the dictionaries are
-  confirmed. Anything missing becomes a visible TODO card (`.card-todo` with a
-  `todo.badge`) or an HTML `<!-- TODO: … -->` comment.
+  confirmed. Anything missing becomes an HTML `<!-- TODO: … -->` comment
+  or is left out until the owner confirms it.
 * Mentoring: describe the “140” courses result as “all of my students received
   state grants” — never name a student, never add counts.
 * Privacy: never publish a phone number, home address, ID/IIN numbers, grades or GPA.
@@ -47,7 +47,7 @@ Script order in every `<head>`: `theme.js` (no `defer`, before the stylesheet),
 then with `defer`: `kk.js`, `ru.js`, `en.js`, `i18n.js`, `layout.js`, `effects.js`,
 then page scripts (`form.js`).
 
-**Cache busting:** every CSS/JS link ends in `?v=N` (currently `?v=3`). Raise N on
+**Cache busting:** every CSS/JS link ends in `?v=N` (currently `?v=5`). Raise N on
 all pages whenever a CSS or JS file changes, so visitors do not get stale files.
 
 ## Commands

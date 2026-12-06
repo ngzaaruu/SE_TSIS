@@ -43,9 +43,6 @@
   --focus: #b0436e;         /* focus ring (rose), >= 3:1 on all backgrounds */
   --error: #b3261e;         /* 6.5:1 on white */
   --error-bg: #fdeceb;
-  --todo-bg: #fdf0e3;
-  --todo-text: #7a4100;     /* 7.3:1 on --todo-bg */
-  --todo-border: #c07a2c;
 
   --font: "Montserrat", "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
   --radius: 1rem;
@@ -362,14 +359,7 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 0.14em; }
 
 .card-wide { grid-column: 1 / -1; }
 
-/* TODO cards — deliberately obvious */
-.card-todo {
-  background: var(--todo-bg);
-  border: 2px dashed var(--todo-border);
-  box-shadow: none;
-}
-.card-todo h3,
-.card-todo p { color: var(--todo-text); }
+/* Badges */
 .badge {
   display: inline-block;
   font-size: 0.75rem;
@@ -380,7 +370,6 @@ a:hover { color: var(--accent-strong); text-decoration-thickness: 0.14em; }
   border-radius: 999px;
   margin-bottom: 0.75rem;
 }
-.badge-todo { background: var(--todo-text); color: #ffffff; }
 .badge-accent { background: var(--surface-tint); color: var(--accent-strong); }
 
 /* ---------- Two-column blocks ---------- */
@@ -764,7 +753,6 @@ main { overflow-x: clip; }  /* decorative shapes must never cause sideways scrol
 }
 .card-link:hover h3::after,
 .card-link:focus-within h3::after { opacity: 1; transform: none; }
-.card-todo { border-top-width: 2px; }
 
 /* ---------- Chips ---------- */
 .chips li { transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
@@ -950,9 +938,6 @@ html[data-theme="dark"] {
   --focus: #f49ac1;
   --error: #ff9b8f;
   --error-bg: #3b2124;
-  --todo-bg: #3a2c1c;
-  --todo-text: #f6cf98;
-  --todo-border: #c98d3c;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.3);
   --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 32px rgba(0, 0, 0, 0.45);
   --avatar-ring: rgba(34, 31, 46, 0.85);
@@ -963,7 +948,6 @@ html[data-theme="dark"] {
 body { transition: background-color 0.3s ease, color 0.3s ease; }
 html[data-theme="dark"] .site-header { background: rgba(23, 21, 31, 0.88); }
 .lang-btn[aria-pressed="true"]:focus-visible { outline-color: var(--on-accent); }
-.badge-todo { color: var(--todo-bg); }
 
 /* ---------- Theme toggle (sun / moon) ---------- */
 .theme-toggle {

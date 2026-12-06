@@ -1,0 +1,24 @@
+flowchart LR
+  subgraph Browser
+    P[HTML pages: index, education, subjects, activities, projects, plans, contact, 404]
+    L[layout.js: header, nav, footer]
+    I[i18n.js: language switching]
+    F[form.js: contact form validation]
+    C[styles.css]
+    S[(localStorage: lang)]
+  end
+  subgraph Dictionaries
+    KK[kk.js]
+    RU[ru.js]
+    EN[en.js]
+  end
+  P --> L
+  P --> I
+  P --> C
+  P --> F
+  I --> KK
+  I --> RU
+  I --> EN
+  I --> S
+  F --> M[Visitor email client via mailto]
+  P -.served over HTTPS.- H[InfinityFree hosting]

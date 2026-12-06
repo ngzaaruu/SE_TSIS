@@ -18,7 +18,10 @@ window.I18N.en = {
   "footer.links": "Links",
   "footer.made": "Built with HTML, CSS and JavaScript. No cookies, no analytics.",
   "footer.privacy": "Your language and theme choices are stored only in your browser.",
-  "todo.badge": "TODO",
+  "privacy.title": "Privacy",
+  "privacy.text": "This website does not collect or store your personal data. There are no cookies and no analytics. Only your language and theme choices are saved, in your own browser (localStorage). The contact form does not send anything to the website: it only opens your email app with the message filled in.",
+  "footer.privacy.link": "Privacy",
+  "a11y.newtab": " (opens in a new tab)",
 
   /* ---------- meta ---------- */
   "meta.home.title": "Aruzhan Nagizbekova — Personal website",
@@ -110,6 +113,8 @@ window.I18N.en = {
   "act.mentor.role": "Mentoring students who prepare at the “140” courses.",
   "act.achievement.label": "Achievement",
   "act.stat.text": "of my students received state grants",
+  "act.medal.title": "Bronze Elbasy Medal",
+  "act.medal.text": "I was awarded the bronze Elbasy Medal.",
 
   /* ---------- projects ---------- */
   "proj.title": "Projects",

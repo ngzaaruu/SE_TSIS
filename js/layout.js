@@ -182,7 +182,11 @@
 
     var links = el("ul", { className: "footer-links", "aria-labelledby": "footer-links-title" }, [
       el("li", null, el("a", { href: "mailto:" + EMAIL }, EMAIL)),
-      el("li", null, el("a", { href: GITHUB }, "github.com/ngzaaruu"))
+      el("li", null, el("a", { href: GITHUB, target: "_blank", rel: "noopener noreferrer" }, [
+        "github.com/ngzaaruu",
+        el("span", { className: "visually-hidden", "data-i18n": "a11y.newtab" }, " (opens in a new tab)")
+      ])),
+      el("li", null, el("a", { href: root + "contact.html#privacy", "data-i18n": "footer.privacy.link" }, "Privacy"))
     ]);
 
     var inner = el("div", { className: "container footer-inner" }, [
