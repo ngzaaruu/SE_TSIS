@@ -43,7 +43,7 @@ vanilla JavaScript: no frameworks, no build step, no backend, no database, no np
 ├── img/                 photo.jpg, book.jpg, dish.jpg, favicon.svg
 ├── tools/check-i18n.js  dev-only consistency check (do not upload)
 ├── docs/
-│   ├── diagrams/        Mermaid source: language-switch sequence diagram, component diagram
+│   ├── diagrams/        Mermaid source: language-switch.mmd (sequence), components.mmd
 │   ├── report/          wireframes and test evidence (W3C, PageSpeed, WAVE)
 │   └── screenshots/     launch screenshots of the deployed site
 ├── README.md
