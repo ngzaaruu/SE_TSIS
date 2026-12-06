@@ -1,0 +1,14 @@
+sequenceDiagram
+  actor V as Visitor
+  participant H as Header (layout.js)
+  participant I as i18n.js
+  participant D as Dictionary (kk.js)
+  participant S as localStorage
+  V->>H: clicks KZ
+  H->>I: setLanguage('kk')
+  I->>D: get translations
+  D-->>I: key-value pairs
+  I->>I: replace data-i18n texts, alt and aria labels
+  I->>I: set html lang='kk', title and meta description
+  I->>S: save lang = 'kk'
+  I-->>V: same page shown in Kazakh

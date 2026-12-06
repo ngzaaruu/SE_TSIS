@@ -1,20 +1,26 @@
 # Aruzhan Nagizbekova — personal website
 
-A static, multi-page personal website in **Kazakh, Russian and English**, built for a
-Software Engineering assignment. Plain HTML5, CSS3 and vanilla JavaScript: no
-frameworks, no build step, no backend, no database, no npm packages.
+A static, multi-page personal website in **Kazakh, Russian and English**, built for
+TSIS #1 of the course *AI-Driven Software Engineering* (KBTU). Plain HTML5, CSS3 and
+vanilla JavaScript: no frameworks, no build step, no backend, no database, no npm packages.
+
+* **Live site:** https://nagizbekova.infinityfree.io (InfinityFree, HTTPS)
+* **Release:** [v1.0](https://github.com/ngzaaruu/SE_TSIS/releases/tag/v1.0), with a zip of exactly the files deployed to the hosting
+* **Built with:** Claude (claude.ai), model Claude Opus 5.5, used for implementation, redesign,
+  testing, debugging and an agentic code review. Every fact on the site was checked by me;
+  the AI prompts and complete responses are in the submission file 03_AI_Evidence.pdf.
 
 ## Pages
 
 | File | Content |
 |---|---|
-| `index.html` | Home: short intro, about me, hobbies, links to every section |
-| `education.html` | KBTU (SITE, Information Systems, admitted 2024) and School-Gymnasium No. 138 |
-| `subjects.html` | Completed subjects, grouped by area |
-| `activities.html` | Mentoring at the “140” preparation courses + TODO card |
-| `projects.html` | GitHub profile link + TODO cards for projects |
-| `plans.html` | Career goal (data analyst) + TODO card |
-| `contact.html` | Email, GitHub and a contact form (opens the visitor's email app) |
+| `index.html` | Home: photo, short intro, Baiterek illustration, about me, hobbies (reading, cooking) |
+| `education.html` | KBTU (SITE, Information Systems, admitted 2024, year 3 of 4) and School-Gymnasium No. 138 (2024) |
+| `subjects.html` | Completed subjects as flip cards, grouped by area |
+| `activities.html` | Mentoring at the “140” preparation courses, bronze Elbasy Medal, hobbies |
+| `projects.html` | GitHub profile and this website's repository |
+| `plans.html` | Career goal (data analyst) and next steps |
+| `contact.html` | Email, GitHub, a contact form (opens the visitor's email app) and the privacy statement |
 | `404.html` | “Page not found” page used by `.htaccess` |
 
 ## Project structure
@@ -36,6 +42,10 @@ frameworks, no build step, no backend, no database, no npm packages.
 ├── fonts/               Montserrat variable 400–700 (Latin + Cyrillic incl. Kazakh letters), WOFF, OFL licence
 ├── img/                 photo.jpg, book.jpg, dish.jpg, favicon.svg
 ├── tools/check-i18n.js  dev-only consistency check (do not upload)
+├── docs/
+│   ├── diagrams/        Mermaid source: language-switch sequence diagram, component diagram
+│   ├── report/          wireframes and test evidence (W3C, PageSpeed, WAVE)
+│   └── screenshots/     launch screenshots of the deployed site
 ├── README.md
 └── AGENTS.md
 ```
@@ -65,8 +75,8 @@ node tools/check-i18n.js
    certificate first** (otherwise the HTTPS redirect leads to a certificate error).
 2. Connect with an FTP client (e.g. FileZilla) using the FTP details from the panel.
 3. Upload everything **into `htdocs/`** — including the hidden `.htaccess` file
-   (enable “show hidden files” in the FTP client). `tools/`, `README.md` and
-   `AGENTS.md` are optional.
+   (enable “show hidden files” in the FTP client). Do **not** upload `tools/`, `docs/`,
+   `README.md` or `AGENTS.md`: visitors do not need them (code review finding F4).
 4. Delete InfinityFree's default `index2.html` / placeholder files from `htdocs/` if present.
 5. Visit `http://your-domain/` → it should redirect to `https://`. Visit
    `https://your-domain/does-not-exist` → it should show the 404 page.
@@ -88,8 +98,9 @@ remove the `mod_headers` / `mod_expires` blocks from it first; those are optiona
 ## Dark mode and cache busting
 
 The sun/moon button switches themes; the choice is saved in `localStorage.theme`
-(otherwise the system setting is used). All CSS/JS links carry `?v=3`; raise the
-number on every page after changing CSS or JS so browsers fetch the new files.
+(otherwise the system setting is used). All CSS/JS links carry `?v=5`; raise the
+number on every page after changing CSS or JS so browsers fetch the new files
+(`.htaccess` caches CSS and JS for 7 days).
 
 ## Privacy
 
@@ -98,16 +109,31 @@ The only things stored are the language and theme choices, in the visitor's own 
 The contact form does not send anything: it opens the visitor's email app.
 No phone number, address, ID numbers or grades are published.
 
-## What still needs your input (TODO)
+## Testing
 
-Search the project for `TODO`:
+* `node tools/check-i18n.js` must print `✓ i18n OK` (identical keys in kk, ru and en).
+* W3C Nu HTML Checker: no errors on all 8 pages (checked by file upload, because the
+  hosting's anti-bot page blocks checking by URL).
+* PageSpeed Insights (Lighthouse), home page: mobile 95 / 100 / 100 / 100, desktop
+  99 / 100 / 100 / 100 (performance / accessibility / best practices / SEO).
+* The full test plan, traceability matrix and results are in the report (01_Report.pdf).
 
-* `projects.html` — three TODO project cards; replace each with a real project.
-* `activities.html` — TODO card for any other real activities.
-* `plans.html` — TODO card for concrete next steps.
-* `education.html` — graduation year of School-Gymnasium No. 138 (optional, HTML comment).
-* `index.html` — name of the favourite dish (optional, HTML comment in the hobby card).
-* `subjects.html` — the flip cards show the group and “Completed” on the back; add
-  short descriptions there if you want them (new `subj.*` keys in all three dictionaries).
-* Cyrillic spelling of the name: “Аружан Нагизбекова” is used in the KZ and RU
-  dictionaries (`site.name` and `meta.*`). Correct it there if it is spelled differently.
+## Known limitations
+
+* InfinityFree shows a short JavaScript anti-bot page to new visitors and automated
+  tools, so online checkers such as WAVE and link checkers cannot read the site.
+* The free server sometimes answers "502 Bad Gateway" for a few seconds.
+* The contact form cannot send mail from the server; it opens the visitor's email app.
+* Study progress (year 3 of 4) is fixed in `education.html` and must be updated next September.
+
+## Licences and content sources
+
+| Item | Source | Licence |
+|---|---|---|
+| Site code and texts | Aruzhan Nagizbekova, written with AI assistance (Claude) | © 2026 Aruzhan Nagizbekova, coursework |
+| Montserrat font (`fonts/`) | The Montserrat Project Authors | SIL Open Font License 1.1 (`fonts/OFL-Montserrat.txt`) |
+| `img/photo.jpg`, `img/dish.jpg` | My own photos | © Aruzhan Nagizbekova |
+| `img/book.jpg` | Cover of the book I am reading, from its publisher | Used only to identify the book |
+| Illustrations, icons, `favicon.svg` | Inline SVG written in the site code | Part of the site code |
+
+No other libraries, frameworks, CDNs or external requests are used.
